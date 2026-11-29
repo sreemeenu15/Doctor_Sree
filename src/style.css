@@ -1,0 +1,485 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* =====================================
+   1. GLOBAL RESET
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    width: 100%;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    width: 100%;
+}
+
+body {
+    background: #f8f2ed;
+    color: #654f52;
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* Make hidden screens/buttons actually disappear */
+[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================
+   2. COLOUR VARIABLES
+===================================== */
+
+:root {
+    --cream: #f8f2ed;
+    --card: #fffaf7;
+    --brown: #5d4548;
+    --text: #654f52;
+    --muted: #9b7c7e;
+    --rose: #b96f7d;
+    --rose-dark: #a85f6e;
+    --border: #eadbd4;
+}
+
+
+/* =====================================
+   3. MAIN PAGE LAYOUT
+===================================== */
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    text-align: center;
+}
+
+main {
+    width: 100%;
+}
+
+section {
+    width: 100%;
+    min-height: auto;
+    text-align: center;
+}
+
+
+/* =====================================
+   4. TYPOGRAPHY
+===================================== */
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--brown);
+    font-size: clamp(2.3rem, 5vw, 3.8rem);
+    line-height: 1.2;
+    font-weight: 600;
+    margin: 22px auto;
+    max-width: 780px;
+    text-align: center;
+}
+
+h2 {
+    color: var(--brown);
+}
+
+h3 {
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    margin-top: 0;
+}
+
+p {
+    font-size: 1.05rem;
+    margin: 16px 0;
+}
+
+.hospital-icon {
+    font-size: 3rem;
+    margin-bottom: 14px;
+}
+
+.hospital-name,
+.section-label,
+.label {
+    color: var(--rose);
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-size: 0.82rem;
+}
+
+.subtitle {
+    max-width: 620px;
+    margin: 20px auto 34px;
+    color: var(--muted);
+    font-size: 1.12rem;
+    text-align: center;
+}
+
+
+/* =====================================
+   5. CARDS
+===================================== */
+
+.case-card,
+.report-card {
+    width: 100%;
+    max-width: 680px;
+    margin: 30px auto;
+    padding: 30px 34px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(93, 69, 72, 0.04);
+    text-align: left;
+}
+
+.case-card .label {
+    margin-top: 0;
+    margin-bottom: 24px;
+}
+
+.case-card p {
+    margin: 18px 0;
+}
+
+
+/* =====================================
+   6. EXAMINATION SCREEN
+===================================== */
+
+#examinationScreen,
+#diagnosisScreen,
+#investigationScreen,
+#finalDiagnosisScreen {
+    padding-top: 20px;
+}
+
+#examinationScreen > .case-card {
+    max-width: 680px;
+}
+
+
+/* =====================================
+   7. DIAGNOSIS SCREEN
+===================================== */
+
+#diagnosisScreen .case-card {
+    text-align: left;
+}
+
+.diagnosis-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 12px 0;
+    padding: 20px 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: #fff5f1;
+    color: var(--brown);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.diagnosis-option:hover:not(:disabled) {
+    background: #f5e5df;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(93, 69, 72, 0.08);
+}
+
+.diagnosis-option:disabled {
+    cursor: default;
+    opacity: 0.8;
+}
+
+#diagnosisResponse {
+    min-height: 45px;
+    color: var(--rose);
+    font-weight: 600;
+    max-width: 650px;
+    margin: 26px auto;
+    text-align: center;
+}
+
+
+/* =====================================
+   8. INVESTIGATION SCREEN
+===================================== */
+
+#investigationScreen .case-card {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+#investigationScreen .label {
+    font-size: 0.8rem;
+    margin-bottom: 24px;
+}
+
+#investigationScreen strong {
+    color: var(--brown);
+}
+
+
+/* =====================================
+   9. REPORT CARDS
+===================================== */
+
+.report-card {
+    text-align: center;
+    padding: 38px;
+    margin-top: 32px;
+}
+
+.report-card p {
+    text-align: left;
+    margin: 20px 0;
+}
+
+.report-card strong {
+    color: var(--brown);
+}
+
+
+/* =====================================
+   10. FINAL DIAGNOSIS
+===================================== */
+
+#finalDiagnosisScreen h1 {
+    max-width: 850px;
+}
+
+#finalDiagnosisScreen > p {
+    max-width: 650px;
+    margin: 24px auto;
+}
+
+#finalDiagnosisScreen .report-card {
+    max-width: 750px;
+}
+
+#finalDiagnosisScreen {
+    padding-bottom: 50px;
+}
+
+
+/* =====================================
+   11. BUTTONS
+===================================== */
+
+button {
+    display: inline-block;
+    border: none;
+    border-radius: 50px;
+    background: var(--rose);
+    color: white;
+    padding: 17px 30px;
+    margin: 12px 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background: var(--rose-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(185, 111, 125, 0.2);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#startButton,
+#diagnosisButton,
+#finalDiagnosisButton,
+#prescriptionButton,
+#investigationButton {
+    min-width: 220px;
+}
+
+/* Center the main action buttons */
+#startButton,
+#diagnosisButton,
+#finalDiagnosisButton,
+#prescriptionButton,
+#investigationButton {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* =====================================
+   12. FOOTER
+===================================== */
+
+.footer {
+    margin-top: 32px;
+    color: #b99b99;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+
+/* =====================================
+   13. PRESCRIPTION SCREEN
+===================================== */
+
+#prescriptionScreen {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+    text-align: center;
+}
+
+.prescription-card {
+    width: 100%;
+    position: relative;
+    background: #fffaf7;
+    border: 1px solid #eadbd4;
+    border-radius: 24px;
+    padding: 38px;
+    margin: 30px auto;
+    text-align: left;
+    box-shadow: 0 15px 40px rgba(93, 69, 72, 0.06);
+}
+
+.prescription-card > .label {
+    text-align: center;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.prescription-card h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--brown);
+    margin-bottom: 28px;
+}
+
+.prescription-card h3 {
+    color: var(--rose);
+    margin: 25px 0;
+}
+
+.prescription-card hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+}
+
+.prescription-item {
+    background: #fff3ef;
+    border: 1px solid #f0dfd9;
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin: 16px 0;
+}
+
+.prescription-item h4 {
+    color: var(--rose-dark);
+    font-size: 1.05rem;
+    margin: 0 0 8px;
+}
+
+.prescription-item p {
+    margin: 0;
+    color: var(--text);
+}
+
+.doctors-note {
+    background: #fdf1f2;
+    border: 1px solid #eed7dc;
+    text-align: center;
+    padding: 30px;
+}
+
+.doctors-note p:not(.label) {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--brown);
+}
+
+#prescriptionScreen .footer {
+    margin-top: 30px;
+    font-size: 1rem;
+}
+
+
+/* =====================================
+   14. RESPONSIVE DESIGN — MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 100%;
+        max-width: 900px;
+        padding: 30px 16px;
+    }
+
+    h1 {
+        font-size: 2.25rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+        margin-bottom: 25px;
+    }
+
+    .case-card,
+    .report-card {
+        padding: 23px 20px;
+        border-radius: 18px;
+    }
+
+    button {
+        width: 100%;
+        margin: 10px 0;
+        padding: 16px 20px;
+    }
+
+    .diagnosis-option {
+        padding: 18px;
+    }
+
+    #prescriptionScreen {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .prescription-card {
+        padding: 24px 20px;
+    }
+
+    .prescription-card h2 {
+        font-size: 1.5rem;
+    }
+
+    .prescription-item {
+        padding: 16px;
+    }
+
+    .doctors-note {
+        padding: 22px 16px;
+    }
+}
